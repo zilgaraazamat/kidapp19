@@ -445,53 +445,61 @@
     return `<g>${p.join('')}</g>`;
   }
 
-  // ---- фоновые фигуры-силуэты для героя-баннера: дракон, хан, конь ----
-  const SIL = "#4d3f79";
+  // ---- фоновые фигуры для героя-баннера: дракон, хан, конь — у каждого своя палитра ----
   function bpx(x,y,w,h,fill){
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="2"/>`;
   }
-  function dragonSilhouette(fill){
+  const DRAGON_BODY = "#2f9e56";
+  const DRAGON_DARK  = "#1f6e3b";
+  const DRAGON_HORN  = "#ffce38";
+  const HORSE_BODY = "#a9682f";
+  const HORSE_DARK = "#5c3a1a";
+  const KHAN_ROBE  = "#c1352a";
+  const KHAN_HAT   = "#ffce38";
+  const KHAN_SKIN  = "#c99a66";
+  const KHAN_STAFF = "#6a4a2a";
+  function dragonSilhouette(){
     let p = [];
-    p.push(bpx(0,54,10,10,fill));   // кончик хвоста
-    p.push(bpx(8,50,14,14,fill));   // тело — ступень 1
-    p.push(bpx(22,36,14,14,fill));  // тело — ступень 2
-    p.push(bpx(36,22,14,14,fill));  // тело — ступень 3
-    p.push(bpx(50,8,14,14,fill));   // тело — ступень 4
-    p.push(bpx(68,0,6,8,fill));     // гребень
-    p.push(bpx(64,4,20,16,fill));   // голова
-    p.push(bpx(84,8,10,6,fill));    // пасть
+    p.push(bpx(0,54,10,10,DRAGON_DARK));   // кончик хвоста
+    p.push(bpx(8,50,14,14,DRAGON_BODY));   // тело — ступень 1
+    p.push(bpx(22,36,14,14,DRAGON_BODY));  // тело — ступень 2
+    p.push(bpx(36,22,14,14,DRAGON_BODY));  // тело — ступень 3
+    p.push(bpx(50,8,14,14,DRAGON_BODY));   // тело — ступень 4
+    p.push(bpx(68,0,6,8,DRAGON_HORN));     // рог
+    p.push(bpx(64,4,20,16,DRAGON_DARK));   // голова
+    p.push(bpx(84,8,10,6,DRAGON_DARK));    // пасть
     return `<g>${p.join('')}</g>`;
   }
-  function horseSilhouette(fill){
+  function horseSilhouette(){
     let p = [];
-    p.push(bpx(0,10,8,14,fill));    // хвост
-    p.push(bpx(6,14,28,14,fill));   // туловище
-    p.push(bpx(28,6,10,12,fill));   // шея
-    p.push(bpx(34,0,14,12,fill));   // голова
-    p.push(bpx(10,28,8,10,fill));   // нога
-    p.push(bpx(26,28,8,10,fill));   // нога
+    p.push(bpx(0,10,8,14,HORSE_DARK));    // хвост
+    p.push(bpx(6,14,28,14,HORSE_BODY));   // туловище
+    p.push(bpx(28,6,10,12,HORSE_BODY));   // шея
+    p.push(bpx(34,0,14,12,HORSE_DARK));   // голова + грива
+    p.push(bpx(10,28,8,10,HORSE_DARK));   // нога
+    p.push(bpx(26,28,8,10,HORSE_DARK));   // нога
     return `<g>${p.join('')}</g>`;
   }
-  function khanSilhouette(fill){
+  function khanSilhouette(){
     let p = [];
-    p.push(bpx(24,10,3,40,fill));   // посох
-    p.push(bpx(2,32,22,18,fill));   // халат
-    p.push(bpx(4,22,18,10,fill));   // плечи
-    p.push(bpx(9,14,8,8,fill));     // голова
-    p.push(bpx(6,8,14,6,fill));     // край шапки
-    p.push(bpx(9,0,8,10,fill));     // шапка (борик)
-    p.push(bpx(6,50,16,4,fill));    // ступни
+    p.push(bpx(24,10,3,40,KHAN_STAFF));   // посох
+    p.push(bpx(2,32,22,18,KHAN_ROBE));    // халат
+    p.push(bpx(4,22,18,10,KHAN_ROBE));    // плечи
+    p.push(bpx(9,14,8,8,KHAN_SKIN));      // голова
+    p.push(bpx(6,8,14,6,KHAN_HAT));       // край шапки
+    p.push(bpx(9,0,8,10,KHAN_HAT));       // шапка (борик)
+    p.push(bpx(6,50,16,4,KHAN_ROBE));     // сапоги
     return `<g>${p.join('')}</g>`;
   }
   function heroSideFigures(){
-    const g = `<g transform="translate(-10,-2) scale(0.6)">${dragonSilhouette(SIL)}</g>`
-      + `<g transform="translate(-6,148) scale(0.85)">${horseSilhouette(SIL)}</g>`
-      + `<g transform="translate(30,133) scale(1.0)">${khanSilhouette(SIL)}</g>`;
+    const g = `<g transform="translate(-10,-2) scale(0.6)">${dragonSilhouette()}</g>`
+      + `<g transform="translate(-6,148) scale(0.85)">${horseSilhouette()}</g>`
+      + `<g transform="translate(30,133) scale(1.0)">${khanSilhouette()}</g>`;
     return g;
   }
   function heroBackgroundScene(){
-    return `<g opacity="0.95">${heroSideFigures()}</g>`
-      + `<g opacity="0.95" transform="translate(200,0) scale(-1,1)">${heroSideFigures()}</g>`;
+    return `<g>${heroSideFigures()}</g>`
+      + `<g transform="translate(200,0) scale(-1,1)">${heroSideFigures()}</g>`;
   }
 
   function currentConfig(){
