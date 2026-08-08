@@ -400,8 +400,7 @@
   function pixelScene(){
     return `
       <rect x="0" y="0" width="200" height="130" fill="#5ec8e0" stroke="none"/>
-      <rect x="150" y="10" width="10" height="40" fill="#ffce38" stroke="${INK}" stroke-width="3"/>
-      <rect x="135" y="25" width="40" height="10" fill="#ffce38" stroke="${INK}" stroke-width="3"/>
+      <circle cx="164" cy="26" r="16" fill="#ffce38" stroke="${INK}" stroke-width="3"/>
       <path d="M0,130 L0,110 L20,110 L20,90 L40,90 L40,70 L60,70 L60,90 L80,90 L80,60 L100,60 L100,90 L120,90 L120,80 L140,80 L140,100 L160,100 L160,90 L180,90 L180,110 L200,110 L200,130 Z"
             fill="#6a5b9e" stroke="${INK}" stroke-width="3"/>
       <rect x="0" y="130" width="200" height="10" fill="#e0c068" stroke="${INK}" stroke-width="3"/>
@@ -446,6 +445,55 @@
     return `<g>${p.join('')}</g>`;
   }
 
+  // ---- фоновые фигуры-силуэты для героя-баннера: дракон, хан, конь ----
+  const SIL = "#4d3f79";
+  function bpx(x,y,w,h,fill){
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="2"/>`;
+  }
+  function dragonSilhouette(fill){
+    let p = [];
+    p.push(bpx(0,54,10,10,fill));   // кончик хвоста
+    p.push(bpx(8,50,14,14,fill));   // тело — ступень 1
+    p.push(bpx(22,36,14,14,fill));  // тело — ступень 2
+    p.push(bpx(36,22,14,14,fill));  // тело — ступень 3
+    p.push(bpx(50,8,14,14,fill));   // тело — ступень 4
+    p.push(bpx(68,0,6,8,fill));     // гребень
+    p.push(bpx(64,4,20,16,fill));   // голова
+    p.push(bpx(84,8,10,6,fill));    // пасть
+    return `<g>${p.join('')}</g>`;
+  }
+  function horseSilhouette(fill){
+    let p = [];
+    p.push(bpx(0,10,8,14,fill));    // хвост
+    p.push(bpx(6,14,28,14,fill));   // туловище
+    p.push(bpx(28,6,10,12,fill));   // шея
+    p.push(bpx(34,0,14,12,fill));   // голова
+    p.push(bpx(10,28,8,10,fill));   // нога
+    p.push(bpx(26,28,8,10,fill));   // нога
+    return `<g>${p.join('')}</g>`;
+  }
+  function khanSilhouette(fill){
+    let p = [];
+    p.push(bpx(24,10,3,40,fill));   // посох
+    p.push(bpx(2,32,22,18,fill));   // халат
+    p.push(bpx(4,22,18,10,fill));   // плечи
+    p.push(bpx(9,14,8,8,fill));     // голова
+    p.push(bpx(6,8,14,6,fill));     // край шапки
+    p.push(bpx(9,0,8,10,fill));     // шапка (борик)
+    p.push(bpx(6,50,16,4,fill));    // ступни
+    return `<g>${p.join('')}</g>`;
+  }
+  function heroSideFigures(){
+    const g = `<g transform="translate(-10,-2) scale(0.6)">${dragonSilhouette(SIL)}</g>`
+      + `<g transform="translate(-6,148) scale(0.85)">${horseSilhouette(SIL)}</g>`
+      + `<g transform="translate(30,133) scale(1.0)">${khanSilhouette(SIL)}</g>`;
+    return g;
+  }
+  function heroBackgroundScene(){
+    return `<g opacity="0.95">${heroSideFigures()}</g>`
+      + `<g opacity="0.95" transform="translate(200,0) scale(-1,1)">${heroSideFigures()}</g>`;
+  }
+
   function currentConfig(){
     return {
       name: document.getElementById('name').value.trim(),
@@ -483,10 +531,10 @@
   });
   updatePreview();
 
-  // герой-баннер: сцена + мальчик и девочка рядом
+  // герой-баннер: сцена + драконы/ханы/кони на фоне + девочка по центру
   document.getElementById('hero-svg').innerHTML = pixelScene()
-    + `<g transform="translate(-35,0) scale(0.75)">${childPixelSVG({gender:'boy',skin:'medium',hair_color:'brown',hair_style:'short',outfit:'red',glasses:false})}</g>`
-    + `<g transform="translate(35,0) scale(0.75)">${childPixelSVG({gender:'girl',skin:'tan',hair_color:'black',hair_style:'braids',outfit:'purple',glasses:true})}</g>`;
+    + heroBackgroundScene()
+    + `<g transform="translate(100,108) scale(0.72) translate(-100,-108)">${childPixelSVG({gender:'girl',skin:'tan',hair_color:'black',hair_style:'braids',outfit:'purple',glasses:false})}</g>`;
 
   document.getElementById('order-form').addEventListener('submit', function(e){
     e.preventDefault();
